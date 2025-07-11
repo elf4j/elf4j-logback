@@ -34,7 +34,6 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import javax.annotation.concurrent.Immutable;
-import lombok.NonNull;
 import lombok.ToString;
 import org.slf4j.LoggerFactory;
 import org.slf4j.spi.LocationAwareLogger;
@@ -48,13 +47,13 @@ class LogbackLogger implements Logger {
     private static final EnumMap<Level, Integer> LEVEL_MAP = setLevelMap();
     private static final EnumMap<Level, Map<String, LogbackLogger>> LOGGER_CACHE = initLoggerCache();
 
-    @NonNull private final Level level;
+    private final Level level;
 
-    @NonNull private final String name;
+    private final String name;
 
-    @NonNull private final ch.qos.logback.classic.Logger nativeLogger;
+    private final ch.qos.logback.classic.Logger nativeLogger;
 
-    private LogbackLogger(@NonNull String name, @NonNull Level level) {
+    private LogbackLogger(String name, Level level) {
         this.name = name;
         this.level = level;
         this.nativeLogger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(name);
@@ -64,7 +63,7 @@ class LogbackLogger implements Logger {
         return getLogger(serviceClient().getClassName());
     }
 
-    private static LogbackLogger getLogger(@NonNull String name, @NonNull Level level) {
+    private static LogbackLogger getLogger(String name, Level level) {
         return LOGGER_CACHE.get(level).computeIfAbsent(name, k -> new LogbackLogger(k, level));
     }
 
@@ -122,7 +121,7 @@ class LogbackLogger implements Logger {
     }
 
     @Override
-    public @NonNull Level getLevel() {
+    public Level getLevel() {
         return this.level;
     }
 
@@ -191,7 +190,7 @@ class LogbackLogger implements Logger {
         nativeLogger.log(null, SERVICE_INTERFACE_CLASS, LEVEL_MAP.get(this.level), message, supply(args), t);
     }
 
-    @NonNull String getName() {
+    String getName() {
         return name;
     }
 }
