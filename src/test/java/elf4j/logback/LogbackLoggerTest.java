@@ -58,7 +58,8 @@ class LogbackLoggerTest {
         @Test
         void messageAndSuppliers() {
             LOGGER.atWarn()
-                    .log("Supplier and Object args can mix: arg1 {}, arg2 {}, arg3 {}", "a11111", "a22222", (Supplier)
+                    .log("Supplier and Object args can mix: arg1 {}, arg2 {}, arg3 {}", "a11111", "a22222", (Supplier<
+                                    ?>)
                             () -> Arrays.stream(new Object[] {"a33333"}).collect(Collectors.toList()));
         }
 
@@ -69,7 +70,7 @@ class LogbackLoggerTest {
 
         @Test
         void supplier() {
-            LOGGER.atTrace().log((Supplier) () -> "supplier message");
+            LOGGER.atTrace().log((Supplier<?>) () -> "supplier message");
         }
 
         @Test
@@ -95,13 +96,13 @@ class LogbackLoggerTest {
                             "log message with supplier arg1 {}, arg2 {}, arg3 {}",
                             "a11111",
                             "a22222",
-                            (Supplier)
+                            (Supplier<?>)
                                     () -> Arrays.stream(new Object[] {"a33333"}).collect(Collectors.toList()));
         }
 
         @Test
         void throwableAndSupplier() {
-            LOGGER.atError().log(new Exception("ex message"), (Supplier) () -> "supplier log message");
+            LOGGER.atError().log(new Exception("ex message"), (Supplier<?>) () -> "supplier log message");
         }
     }
 
@@ -136,7 +137,7 @@ class LogbackLoggerTest {
                         "enabled by the configuration of the logging provider");
             }
             debug.log(
-                    (Supplier)
+                    (Supplier<?>)
                             () ->
                                     "alternative to the level guard, using a supplier function should achieve the same goal, pending quality of the logging provider");
         }
@@ -168,9 +169,9 @@ class LogbackLoggerTest {
                     ex,
                     "now at Level.ERROR, together with the exception stack trace, logging some items expensive to compute: item1 {}, item2 {}, item3 {}, item4 {}, ...",
                     "i11111",
-                    (Supplier) () -> "i22222",
+                    (Supplier<?>) () -> "i22222",
                     "i33333",
-                    (Supplier) () -> Arrays.stream(new Object[] {"i44444"}).collect(Collectors.toList()));
+                    (Supplier<?>) () -> Arrays.stream(new Object[] {"i44444"}).collect(Collectors.toList()));
         }
     }
 }

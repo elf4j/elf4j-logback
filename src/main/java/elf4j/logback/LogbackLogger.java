@@ -45,7 +45,7 @@ class LogbackLogger implements Logger {
     private static final Level DEFAULT_LEVEL = INFO;
     private static final Class<Logger> SERVICE_ACCESS_CLASS = Logger.class;
     private static final String SERVICE_INTERFACE_CLASS = LogbackLogger.class.getName();
-    private static final EnumMap<Level, Integer> LEVEL_MAP = setLeveMap();
+    private static final EnumMap<Level, Integer> LEVEL_MAP = setLevelMap();
     private static final EnumMap<Level, Map<String, LogbackLogger>> LOGGER_CACHE = initLoggerCache();
 
     @NonNull private final Level level;
@@ -80,11 +80,11 @@ class LogbackLogger implements Logger {
 
     private static StackTraceElement serviceClient() {
         StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
-        String calleeClassName = SERVICE_ACCESS_CLASS.getName();
+        String logServiceAccessClassName = SERVICE_ACCESS_CLASS.getName();
         for (int i = 0; i < stackTrace.length; i++) {
-            if (calleeClassName.equals(stackTrace[i].getClassName())) {
+            if (logServiceAccessClassName.equals(stackTrace[i].getClassName())) {
                 for (int j = i + 1; j < stackTrace.length; j++) {
-                    if (!calleeClassName.equals(stackTrace[j].getClassName())) {
+                    if (!logServiceAccessClassName.equals(stackTrace[j].getClassName())) {
                         return stackTrace[j];
                     }
                 }
@@ -95,7 +95,7 @@ class LogbackLogger implements Logger {
                 + Arrays.toString(stackTrace));
     }
 
-    private static EnumMap<Level, Integer> setLeveMap() {
+    private static EnumMap<Level, Integer> setLevelMap() {
         EnumMap<Level, Integer> levelMap = new EnumMap<>(Level.class);
         levelMap.put(TRACE, LocationAwareLogger.TRACE_INT);
         levelMap.put(DEBUG, LocationAwareLogger.DEBUG_INT);
